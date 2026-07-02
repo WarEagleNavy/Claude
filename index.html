@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<title>Metadata &amp; Location Viewer</title>
+
+<!-- iOS "Add to Home Screen" support -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="MetaMap" />
+<meta name="theme-color" content="#0a84ff" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" href="icons/favicon-32.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+
+<meta name="description" content="Pick a photo or file and instantly see its metadata and GPS location on Google Maps." />
+
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <h1>Metadata &amp; Location Viewer</h1>
+    <p class="subtitle">See what your photos and files reveal</p>
+  </header>
+
+  <main>
+    <section class="card upload-card">
+      <div id="dropZone" class="drop-zone">
+        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 16V4M12 4L7 9M12 4l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="drop-label">Tap to choose a photo or file</p>
+        <p class="drop-hint">Photos, HEIC, PDFs &amp; more &mdash; nothing leaves your device</p>
+
+        <div class="upload-buttons">
+          <label for="fileInput" class="btn btn-primary">Choose File</label>
+          <label for="cameraInput" class="btn btn-secondary">Take Photo</label>
+        </div>
+      </div>
+      <input type="file" id="fileInput" accept="image/*,.heic,.heif,application/pdf,.pdf" hidden />
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden />
+    </section>
+
+    <section id="statusSection" class="status-message hidden" role="status"></section>
+
+    <section id="fileInfoSection" class="card hidden">
+      <div class="file-header">
+        <img id="imagePreview" class="preview-thumb hidden" alt="Selected file preview" />
+        <div id="genericIcon" class="generic-icon hidden">📄</div>
+        <div class="file-header-text">
+          <h2 id="fileName">&nbsp;</h2>
+          <p id="fileSubtitle" class="file-subtitle"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="mapSection" class="card hidden">
+      <h2 class="section-title">Location</h2>
+      <div class="map-frame-wrap">
+        <iframe id="mapFrame" class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map location"></iframe>
+      </div>
+      <div class="coords-row">
+        <span id="coordsText" class="coords-text"></span>
+        <a id="openMapsLink" class="btn btn-small" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+      </div>
+    </section>
+
+    <section id="noLocationSection" class="card empty-card hidden">
+      <p>📍 No GPS location was found in this file.</p>
+    </section>
+
+    <section id="metadataSection" class="card hidden">
+      <h2 class="section-title">Metadata</h2>
+      <div id="metadataGrid" class="metadata-grid"></div>
+
+      <button id="toggleRawBtn" class="btn btn-text hidden">Show all raw tags</button>
+      <pre id="rawMetadata" class="raw-metadata hidden"></pre>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>All processing happens locally in your browser. Nothing is uploaded.</p>
+  </footer>
+</div>
+
+<script src="js/vendor/exifr.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
